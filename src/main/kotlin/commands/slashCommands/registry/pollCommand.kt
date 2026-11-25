@@ -33,7 +33,16 @@ object PollCommand : SlashCommand(
 		string("option5", "Option 5") { maxLength = 200 }
 		string("option6", "Option 6") { maxLength = 200 }
 		string("option7", "Option 7") { maxLength = 200 }
-		string("duration", "Default: 1 day")
+		string("duration", "How long the poll stays open (default: 1 day)") {
+			choice("30 minutes", "30m")
+			choice("1 hour", "1h")
+			choice("6 hours", "6h")
+			choice("12 hours", "12h")
+			choice("1 day", "1d")
+			choice("3 days", "3d")
+			choice("7 days", "7d")
+		}
+		string("custom-duration", "Custom duration instead of the preset, e.g. 1d12h (max 7 days)")
 	},
 	run = {
 		val response = deferPublicResponse()
@@ -49,11 +58,11 @@ object PollCommand : SlashCommand(
 				votes = IntArray(options.size)
 			),
             runCatching {
-                Duration.parse(command.strings["duration"] ?: "1d").coerceAtMost(7.days)
+                Duration.parse(command.strings["custom-duration"]?.takeIf { it.isNotBlank() } ?: command.strings["duration"] ?: "1d").coerceAtMost(7.days)
             }.getOrElse { Hank.error<IllegalArgumentException>(
 	            response,
 	            "Invalid time format",
-	            "We are currently in the command \"poll\" and the user entered an invalid time format for the duration. Explain ISO-8601 without mentioning its name.") } as Duration
+	            "We are currently in the command \"poll\" and the user entered an invalid custom duration. A duration is a number followed by a unit: s (seconds), m (minutes), h (hours) or d (days), and parts can be combined, e.g. 30m, 12h, 1d or 1d12h; ISO-8601 like PT6H also works. Anything above 7 days is capped at 7 days. Explain this format to the user in character.") } as Duration
 		)
 
 		GlobalScope.launch { poll.start(kord, user) }
