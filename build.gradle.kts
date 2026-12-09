@@ -15,29 +15,29 @@ dependencies {
     testImplementation(kotlin("test"))
     testImplementation("io.mockk:mockk:1.13.10")
 
-    implementation("ch.qos.logback:logback-classic:latest.release")
+    implementation("ch.qos.logback:logback-classic:1.6.8")
 
     implementation("com.github.haifengl:smile-kotlin:3.0.2")
     implementation("com.github.haifengl:smile-core:3.0.2")
     implementation("org.bytedeco:openblas-platform:0.3.26-1.5.10")
 
-    implementation("com.openai:openai-java:latest.release")
+    implementation("com.openai:openai-java:4.119.0")
 
-    implementation("io.ktor:ktor-client-core:latest.release")
-    implementation("io.ktor:ktor-client-cio:latest.release")
+    implementation("io.ktor:ktor-client-core:3.6.2")
+    implementation("io.ktor:ktor-client-cio:3.6.2")
 
-    implementation("io.github.classgraph:classgraph:latest.release")
+    implementation("io.github.classgraph:classgraph:4.8.201")
     implementation(kotlin("reflect"))
 
-    implementation("io.github.oshai:kotlin-logging-jvm:latest.release")
-    implementation("io.github.cdimascio:dotenv-kotlin:latest.release")
-    implementation("dev.kord:kord-core:latest.release")
+    implementation("io.github.oshai:kotlin-logging-jvm:8.0.7")
+    implementation("io.github.cdimascio:dotenv-kotlin:6.5.1")
+    implementation("dev.kord:kord-core:0.18.1")
 
-    implementation("org.jetbrains.exposed:exposed-core:latest.release")
-    implementation("org.jetbrains.exposed:exposed-dao:latest.release")
-    implementation("org.jetbrains.exposed:exposed-jdbc:latest.release")
-    implementation("org.jetbrains.exposed:exposed-kotlin-datetime:latest.release")
-    implementation("org.mariadb.jdbc:mariadb-java-client:latest.release")
+    implementation("org.jetbrains.exposed:exposed-core:1.6.1")
+    implementation("org.jetbrains.exposed:exposed-dao:1.6.1")
+    implementation("org.jetbrains.exposed:exposed-jdbc:1.6.1")
+    implementation("org.jetbrains.exposed:exposed-kotlin-datetime:1.6.1")
+    implementation("org.mariadb.jdbc:mariadb-java-client:4.0.0")
 }
 
 kotlin {
