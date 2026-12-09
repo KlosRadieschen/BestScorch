@@ -11,7 +11,7 @@ class MessageQueue {
 	}
 
 	companion object {
-		const val MAX_MESSAGES = 10
+		const val MAX_MESSAGES = 20
 	}
 
 	val messages: ArrayDeque<MessageQueueMessage> = ArrayDeque()
