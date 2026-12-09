@@ -45,7 +45,7 @@ kotlin {
 }
 
 application {
-    mainClass.set("com.klosradieschen.Main")
+    mainClass.set("MainKt")
 }
 
 tasks.test {
